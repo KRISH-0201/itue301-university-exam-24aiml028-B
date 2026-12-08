@@ -23,9 +23,13 @@ const NavBar = () => {
             <Link to="/book">Book Appointment</Link>
             <Link to="/my-appointments">My Appointments</Link>
             {role === 'doctor' && <Link to="/doctor">Doctor Panel</Link>}
-            <span className="navbar-user">
-              {user?.name} ({role})
-            </span>
+            <div className="navbar-user">
+              <span className="user-avatar">
+                {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
+              </span>
+              <span className="user-name">{user?.name}</span>
+              <span className="user-role-badge">{role}</span>
+            </div>
             <button type="button" className="btn-logout" onClick={handleLogout}>
               Logout
             </button>
