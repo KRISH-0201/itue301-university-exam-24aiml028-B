@@ -60,6 +60,10 @@ const LoginPage = () => {
 
   return (
     <div className="page-container">
+      <div className="hero-banner">
+        <h1>Welcome to MediSlot</h1>
+        <p>Multi-Speciality Clinic · Instant Slot Booking & Visit Tracking</p>
+      </div>
       <div className="form-card">
         <h2>{isRegister ? 'Patient Registration' : 'MediSlot Login'}</h2>
         {error && <p className="alert-message">{error}</p>}

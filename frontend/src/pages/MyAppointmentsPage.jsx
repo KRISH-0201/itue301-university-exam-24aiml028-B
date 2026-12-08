@@ -83,9 +83,28 @@ const MyAppointmentsPage = () => {
       (visitTypeFilter === 'All' || a.visitType === visitTypeFilter)
   );
 
+  const totalCount = appointments.length;
+  const bookedCount = appointments.filter((a) => a.status === 'booked').length;
+  const completedCount = appointments.filter((a) => a.status === 'completed').length;
+
   return (
     <div className="page-container">
       <h2>My Appointments</h2>
+
+      <div className="stats-bar">
+        <div className="stat-card">
+          <span className="stat-value">{totalCount}</span>
+          <span className="stat-label">Total</span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-value">{bookedCount}</span>
+          <span className="stat-label">Upcoming</span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-value">{completedCount}</span>
+          <span className="stat-label">Completed</span>
+        </div>
+      </div>
 
       <div className="filters-bar">
         <label>
